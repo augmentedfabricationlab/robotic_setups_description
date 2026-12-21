@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>afab_vogui_description</name>
+  <version>0.1.0</version>
+  <description>RB-VOGUI XL with UR20 and 700 mm lift for ROS 2 Jazzy.</description>
+  <maintainer email="augmentedfabricationlab@users.noreply.github.com">Augmented Fabrication Lab</maintainer>
+  <license>LicenseRef-All-Rights-Reserved</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ur_description</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

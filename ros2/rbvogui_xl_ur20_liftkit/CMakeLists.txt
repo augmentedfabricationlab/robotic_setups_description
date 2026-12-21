@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(afab_vogui_description)
+find_package(ament_cmake REQUIRED)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(AFAB_MESH_CACHE "$ENV{HOME}/.cache/afab/vogui" CACHE PATH "Local vendor downloads")
+execute_process(
+  COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/meshes.py"
+          "${AFAB_MESH_CACHE}" "${CMAKE_CURRENT_BINARY_DIR}/assets"
+  RESULT_VARIABLE result)
+if(NOT result EQUAL 0)
+  message(FATAL_ERROR "Could not verify the VOGUI mesh dependencies. See meshes.lock.")
+endif()
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/urdf/rbvogui_xl.urdf" model)
+foreach(vendor robotnik_description robotnik_sensors)
+  string(REPLACE "package://${vendor}/" "package://${PROJECT_NAME}/assets/${vendor}/" model "${model}")
+endforeach()
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/rbvogui_xl.urdf" "${model}")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/rbvogui_xl.urdf" DESTINATION share/${PROJECT_NAME}/urdf)
+install(DIRECTORY config "${CMAKE_CURRENT_BINARY_DIR}/assets" DESTINATION share/${PROJECT_NAME})
+ament_package()

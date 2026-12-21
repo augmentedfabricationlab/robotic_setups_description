@@ -1,0 +1,775 @@
+<robot name="rbvogui_xl">
+  <link name="robot_base_footprint" />
+  <joint name="robot_base_footprint_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.1745" />
+    <parent link="robot_base_footprint" />
+    <child link="robot_base_link" />
+  </joint>
+  <link name="robot_base_link" />
+  <joint name="robot_chassis_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.23376" />
+    <parent link="robot_base_link" />
+    <child link="robot_chassis_link" />
+  </joint>
+  <link name="robot_chassis_link">
+    <inertial>
+      <mass value="25.0" />
+      <origin xyz="0 0 0.10" />
+      <inertia ixx="1.4744666666666666" ixy="0" ixz="0" iyy="3.434635416666666" iyz="0" izz="4.707435416666667" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui_xl/rbvogui_xl_chassis.stl" />
+      </geometry>
+      <material name="darkgrey">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0 " xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui_xl/rbvogui_xl_chassis.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="robot_battery_joint" type="fixed">
+    <origin rpy="0 0 0 " xyz="0 0 0" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_battery_link" />
+  </joint>
+  <link name="robot_battery_link">
+    <inertial>
+      <mass value="45.0" />
+      <origin xyz="0 0 -0.05" />
+      <inertia ixx="0.06054000000000001" ixy="0" ixz="0" iyy="0.27684375000000006" iyz="0" izz="0.31038375" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui_xl/rbvogui_xl_battery.stl" />
+      </geometry>
+      <material name="darkgrey">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0 " xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui_xl/rbvogui_xl_battery.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="robot_contactors_joint" type="fixed">
+    <origin rpy="0 0 0 " xyz="0.6405 0 0.10264" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_contactors_link" />
+  </joint>
+  <link name="robot_contactors_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui_xl/rbvogui_xl_contactors.stl" />
+      </geometry>
+      <material name="lighbrown">
+        <color rgba="0.7 0.3 0.0 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="robot_base_logos_joint" type="fixed">
+    <origin rpy="0 0 0 " xyz="0 0 -0.08376" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_base_logos_link" />
+  </joint>
+  <link name="robot_base_logos_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 -0.06" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui_xl/rbvogui_xl_logos.stl" scale="1.24 1.24 1" />
+      </geometry>
+      <material name="lightred">
+        <color rgba="0.9 0.2 0.2 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="robot_leds_joint" type="fixed">
+    <origin rpy="0 0 0 " xyz="0 0 0.12624" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_leds_link" />
+  </joint>
+  <link name="robot_leds_link">
+    <visual>
+      <origin rpy="0 0 0.0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui_xl/rbvogui_xl_leds.stl" />
+      </geometry>
+      <material name="lightgreen">
+        <color rgba="0.1 1.0 0.1 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="robot_base_docking_contact" />
+  <joint name="robot_base_docking_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.6405 0 0.10264" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_base_docking_contact" />
+  </joint>
+  <joint name="robot_front_right_steering_joint" type="revolute">
+    <parent link="robot_base_link" />
+    <child link="robot_front_right_base_wheel" />
+    <origin rpy="0 0 0" xyz="0.4795 -0.2925 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="200.0" lower="-3.00" upper="3.00" velocity="100.0" />
+    <dynamics damping="1.0" friction="1.0" />
+  </joint>
+  <link name="robot_front_right_base_wheel">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_xl.stl" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5" />
+      <origin rpy="1.5707963267948966 1.5707963267948966 1.5707963267948966" xyz="0 0 0.11633333333333333" />
+      <inertia ixx="0.02111473958333333" ixy="0" ixz="0" iyy="0.02111473958333333" iyz="0" izz="0.038062812499999994" />
+    </inertial>
+  </link>
+  <joint name="robot_front_right_wheel_joint" type="continuous">
+    <parent link="robot_front_right_base_wheel" />
+    <child link="robot_front_right_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <joint_properties damping="0.5" friction="2.0" />
+  </joint>
+  <link name="robot_front_right_wheel">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel_285.stl" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.1165" radius="0.1745" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.04371791666666666" ixy="0" ixz="0" iyy="0.04371791666666666" iyz="0" izz="0.07612562499999999" />
+    </inertial>
+  </link>
+  <joint name="robot_front_left_steering_joint" type="revolute">
+    <parent link="robot_base_link" />
+    <child link="robot_front_left_base_wheel" />
+    <origin rpy="0 0 0" xyz="0.4795 0.2925 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="200.0" lower="-3.00" upper="3.00" velocity="100.0" />
+    <dynamics damping="1.0" friction="1.0" />
+  </joint>
+  <link name="robot_front_left_base_wheel">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_xl.stl" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5" />
+      <origin rpy="1.5707963267948966 1.5707963267948966 0" xyz="0 0 0.11633333333333333" />
+      <inertia ixx="0.02111473958333333" ixy="0" ixz="0" iyy="0.02111473958333333" iyz="0" izz="0.038062812499999994" />
+    </inertial>
+  </link>
+  <joint name="robot_front_left_wheel_joint" type="continuous">
+    <parent link="robot_front_left_base_wheel" />
+    <child link="robot_front_left_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <joint_properties damping="0.5" friction="2.0" />
+  </joint>
+  <link name="robot_front_left_wheel">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel_285.stl" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.1165" radius="0.1745" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.04371791666666666" ixy="0" ixz="0" iyy="0.04371791666666666" iyz="0" izz="0.07612562499999999" />
+    </inertial>
+  </link>
+  <joint name="robot_back_left_steering_joint" type="revolute">
+    <parent link="robot_base_link" />
+    <child link="robot_back_left_base_wheel" />
+    <origin rpy="0 0 0" xyz="-0.4795 0.2925 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="200.0" lower="-3.00" upper="3.00" velocity="100.0" />
+    <dynamics damping="1.0" friction="1.0" />
+  </joint>
+  <link name="robot_back_left_base_wheel">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_xl.stl" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5" />
+      <origin rpy="1.5707963267948966 1.5707963267948966 0" xyz="0 0 0.11633333333333333" />
+      <inertia ixx="0.02111473958333333" ixy="0" ixz="0" iyy="0.02111473958333333" iyz="0" izz="0.038062812499999994" />
+    </inertial>
+  </link>
+  <joint name="robot_back_left_wheel_joint" type="continuous">
+    <parent link="robot_back_left_base_wheel" />
+    <child link="robot_back_left_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <joint_properties damping="0.5" friction="2.0" />
+  </joint>
+  <link name="robot_back_left_wheel">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel_285.stl" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.1165" radius="0.1745" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.04371791666666666" ixy="0" ixz="0" iyy="0.04371791666666666" iyz="0" izz="0.07612562499999999" />
+    </inertial>
+  </link>
+  <joint name="robot_back_right_steering_joint" type="revolute">
+    <parent link="robot_base_link" />
+    <child link="robot_back_right_base_wheel" />
+    <origin rpy="0 0 0" xyz="-0.4795 -0.2925 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="200.0" lower="-3.00" upper="3.00" velocity="100.0" />
+    <dynamics damping="1.0" friction="1.0" />
+  </joint>
+  <link name="robot_back_right_base_wheel">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_xl.stl" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5" />
+      <origin rpy="1.5707963267948966 1.5707963267948966 1.5707963267948966" xyz="0 0 0.11633333333333333" />
+      <inertia ixx="0.02111473958333333" ixy="0" ixz="0" iyy="0.02111473958333333" iyz="0" izz="0.038062812499999994" />
+    </inertial>
+  </link>
+  <joint name="robot_back_right_wheel_joint" type="continuous">
+    <parent link="robot_back_right_base_wheel" />
+    <child link="robot_back_right_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <joint_properties damping="0.5" friction="2.0" />
+  </joint>
+  <link name="robot_back_right_wheel">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel_285.stl" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.1165" radius="0.1745" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.04371791666666666" ixy="0" ixz="0" iyy="0.04371791666666666" iyz="0" izz="0.07612562499999999" />
+    </inertial>
+  </link>
+  <link name="robot_lift_base_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/structures/ewellix/ewellix_lift_base_700mm.stl" scale="0.95 0.95 1" />
+      </geometry>
+      <material name="grey">
+        <color rgba="0.7 0.7 0.7 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.005 0 0.00235" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/structures/ewellix/ewellix_lift_base_700mm.stl" scale="0.95 0.95 1" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="20" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <inertia ixx="1e-1" ixy="0" ixz="0" iyy="1e-1" iyz="0" izz="1e-1" />
+    </inertial>
+  </link>
+  <joint name="robot_lift_base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.26 0.0 0.01" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_lift_base_link" />
+  </joint>
+  <link name="robot_lift_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/structures/ewellix/ewellix_lift_top_700mm.stl" />
+      </geometry>
+      <material name="grey">
+        <color rgba="0.7 0.7 0.7 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.005 0 0.00235" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/structures/ewellix/ewellix_lift_top_700mm.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <inertia ixx="0.2e-1" ixy="0" ixz="0" iyy="0.2e-1" iyz="0" izz="0.2e-1" />
+    </inertial>
+  </link>
+  <joint name="robot_lift_joint" type="prismatic">
+    <parent link="robot_lift_base_link" />
+    <child link="robot_lift_link" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <limit effort="1000" lower="0.0" upper="0.7" velocity="0.088" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="robot_arm_base_link" />
+  <link name="robot_arm_base_link_inertia">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/visual/base.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/collision/base.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="4.0" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <inertia ixx="0.0061063308908" ixy="0.0" ixz="0.0" iyy="0.0061063308908" iyz="0.0" izz="0.01125" />
+    </inertial>
+  </link>
+  <link name="robot_arm_shoulder_link">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/visual/shoulder.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/collision/shoulder.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="16.343" />
+      <origin rpy="1.570796326794897 0 0" xyz="0.0 -0.0062 -0.061" />
+      <inertia ixx="0.08866" ixy="-0.00011" ixz="-0.00011" iyy="0.07632" iyz="0.0072" izz="0.08418" />
+    </inertial>
+  </link>
+  <link name="robot_arm_upper_arm_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.26" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/visual/upperarm.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.26" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/collision/upperarm.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="29.632" />
+      <origin rpy="0 0 0" xyz="-0.3394 0.0 0.2098" />
+      <inertia ixx="0.1467" ixy="0.00019" ixz="-0.05163" iyy="4.6659" iyz="4e-05" izz="4.6348" />
+    </inertial>
+  </link>
+  <link name="robot_arm_forearm_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.043" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/visual/forearm.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.043" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/collision/forearm.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="7.879" />
+      <origin rpy="0 0 0" xyz="-0.4053 0.0 0.0604" />
+      <inertia ixx="0.02612" ixy="-5e-05" ixz="-0.02898" iyy="0.75763" iyz="-1e-05" izz="0.75327" />
+    </inertial>
+  </link>
+  <link name="robot_arm_wrist_1_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.0775" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/visual/wrist1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.0775" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/collision/wrist1.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3.054" />
+      <origin rpy="1.570796326794897 0 0" xyz="0.0 -0.0393 -0.0026" />
+      <inertia ixx="0.00555" ixy="-1e-05" ixz="-2e-05" iyy="0.00537" iyz="0.00036" izz="0.00402" />
+    </inertial>
+  </link>
+  <link name="robot_arm_wrist_2_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 -0.0749" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/visual/wrist2.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.0749" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/collision/wrist2.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3.126" />
+      <origin rpy="-1.570796326794897 0 0" xyz="0.0 0.0379 -0.0024" />
+      <inertia ixx="0.00586" ixy="-1e-05" ixz="-2e-05" iyy="0.00578" iyz="-0.00037" izz="0.00427" />
+    </inertial>
+  </link>
+  <link name="robot_arm_wrist_3_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.07" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/visual/wrist3.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.07" />
+      <geometry>
+        <mesh filename="package://ur_description/meshes/ur20/collision/wrist3.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.926" />
+      <origin rpy="0 0 0" xyz="0.0 0.0 -0.0293" />
+      <inertia ixx="0.00092" ixy="0.0" ixz="0.0" iyy="0.00091" iyz="0.0" izz="0.00117" />
+    </inertial>
+  </link>
+  <joint name="robot_arm_base_joint" type="fixed">
+    <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+    <parent link="robot_lift_link" />
+    <child link="robot_arm_base_link" />
+  </joint>
+  <joint name="robot_arm_base_link-base_link_inertia" type="fixed">
+    <parent link="robot_arm_base_link" />
+    <child link="robot_arm_base_link_inertia" />
+    <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+  </joint>
+  <joint name="robot_arm_shoulder_pan_joint" type="revolute">
+    <parent link="robot_arm_base_link_inertia" />
+    <child link="robot_arm_shoulder_link" />
+    <origin rpy="0 0 0" xyz="0 0 0.2363" />
+    <axis xyz="0 0 1" />
+    <limit effort="738.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="2.0943951023931953" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="robot_arm_shoulder_lift_joint" type="revolute">
+    <parent link="robot_arm_shoulder_link" />
+    <child link="robot_arm_upper_arm_link" />
+    <origin rpy="1.570796327 0 0" xyz="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="738.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="2.0943951023931953" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="robot_arm_elbow_joint" type="revolute">
+    <parent link="robot_arm_upper_arm_link" />
+    <child link="robot_arm_forearm_link" />
+    <origin rpy="0 0 0" xyz="-0.862 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="433.0" lower="-3.141592653589793" upper="3.141592653589793" velocity="2.6179938779914944" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="robot_arm_wrist_1_joint" type="revolute">
+    <parent link="robot_arm_forearm_link" />
+    <child link="robot_arm_wrist_1_link" />
+    <origin rpy="0 0 0" xyz="-0.7287 0 0.201" />
+    <axis xyz="0 0 1" />
+    <limit effort="107.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.6651914291880923" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="robot_arm_wrist_2_joint" type="revolute">
+    <parent link="robot_arm_wrist_1_link" />
+    <child link="robot_arm_wrist_2_link" />
+    <origin rpy="1.570796327 0 0" xyz="0 -0.1593 -3.267297616249225e-11" />
+    <axis xyz="0 0 1" />
+    <limit effort="107.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.6651914291880923" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="robot_arm_wrist_3_joint" type="revolute">
+    <parent link="robot_arm_wrist_2_link" />
+    <child link="robot_arm_wrist_3_link" />
+    <origin rpy="1.570796326589793 3.141592653589793 3.141592653589793" xyz="0 0.1543 -3.1647459019915597e-11" />
+    <axis xyz="0 0 1" />
+    <limit effort="107.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.6651914291880923" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <link name="robot_arm_ft_frame" />
+  <joint name="robot_arm_wrist_3_link-ft_frame" type="fixed">
+    <parent link="robot_arm_wrist_3_link" />
+    <child link="robot_arm_ft_frame" />
+    <origin rpy="3.141592653589793 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="robot_arm_base" />
+  <joint name="robot_arm_base_link-base_fixed_joint" type="fixed">
+    <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+    <parent link="robot_arm_base_link" />
+    <child link="robot_arm_base" />
+  </joint>
+  <link name="robot_arm_flange" />
+  <joint name="robot_arm_wrist_3-flange" type="fixed">
+    <parent link="robot_arm_wrist_3_link" />
+    <child link="robot_arm_flange" />
+    <origin rpy="0 -1.5707963267948966 -1.5707963267948966" xyz="0 0 0" />
+  </joint>
+  <link name="robot_arm_tool0" />
+  <joint name="robot_arm_flange-tool0" type="fixed">
+    <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0 0 0" />
+    <parent link="robot_arm_flange" />
+    <child link="robot_arm_tool0" />
+  </joint>
+  <joint name="robot_imu_base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.127 -0.129 0.212" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_imu_base_link" />
+  </joint>
+  <link name="robot_imu_base_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0 0.01" />
+      <mass value="0.05" />
+      <inertia ixx="3.3333333333333337e-06" ixy="0" ixz="0" iyy="3.3333333333333337e-06" iyz="0" izz="3.3333333333333337e-06" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <material name="vectornav_imu_color">
+        <color rgba="1 0 0 1" />
+      </material>
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/imu/vectornav_vn100.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.0045" />
+      <geometry>
+        <box size="0.036 0.037 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="robot_imu_joint" type="fixed">
+    <axis xyz="1 0 0" />
+    <origin xyz="-0.00745 0.0 0.0088" />
+    <parent link="robot_imu_base_link" />
+    <child link="robot_imu_link" />
+  </joint>
+  <link name="robot_imu_link" />
+  <joint name="robot_front_rgbd_camera_base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.541 0.0 0.18258" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_front_rgbd_camera_base_link" />
+  </joint>
+  <link name="robot_front_rgbd_camera_base_link" />
+  <joint name="robot_front_rgbd_camera_joint" type="fixed">
+    <parent link="robot_front_rgbd_camera_base_link" />
+    <child link="robot_front_rgbd_camera_link" />
+    <origin rpy="0 0 0" xyz="0.01 0.02 0" />
+    <child link="robot_front_rgbd_camera_link" />
+  </joint>
+  <link name="robot_front_rgbd_camera_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0.0149 -0.0175 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/depth/intel_realsense_d435/intel_d435_color.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.0175 0" />
+      <geometry>
+        <box size="0.02505 0.09 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0025 -0.015 0.0" />
+      <mass value="0.1" />
+      <inertia ixx="7.270833333333333e-05" ixy="0" ixz="0" iyy="1.041666666666667e-05" iyz="0" izz="7.270833333333333e-05" />
+    </inertial>
+  </link>
+  <joint name="robot_front_rgbd_camera_depth_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="robot_front_rgbd_camera_link" />
+    <child link="robot_front_rgbd_camera_depth_frame" />
+  </joint>
+  <link name="robot_front_rgbd_camera_depth_frame" />
+  <joint name="robot_front_rgbd_camera_depth_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="robot_front_rgbd_camera_depth_frame" />
+    <child link="robot_front_rgbd_camera_depth_optical_frame" />
+  </joint>
+  <link name="robot_front_rgbd_camera_depth_optical_frame" />
+  <joint name="robot_front_rgbd_camera_infra1_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.0 0" />
+    <parent link="robot_front_rgbd_camera_link" />
+    <child link="robot_front_rgbd_camera_infra1_frame" />
+  </joint>
+  <link name="robot_front_rgbd_camera_infra1_frame" />
+  <joint name="robot_front_rgbd_camera_infra1_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="robot_front_rgbd_camera_infra1_frame" />
+    <child link="robot_front_rgbd_camera_infra1_optical_frame" />
+  </joint>
+  <link name="robot_front_rgbd_camera_infra1_optical_frame" />
+  <joint name="robot_front_rgbd_camera_infra2_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 -0.05 0" />
+    <parent link="robot_front_rgbd_camera_link" />
+    <child link="robot_front_rgbd_camera_infra2_frame" />
+  </joint>
+  <link name="robot_front_rgbd_camera_infra2_frame" />
+  <joint name="robot_front_rgbd_camera_infra2_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="robot_front_rgbd_camera_infra2_frame" />
+    <child link="robot_front_rgbd_camera_infra2_optical_frame" />
+  </joint>
+  <link name="robot_front_rgbd_camera_infra2_optical_frame" />
+  <joint name="robot_front_rgbd_camera_color_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.015 0" />
+    <parent link="robot_front_rgbd_camera_link" />
+    <child link="robot_front_rgbd_camera_color_frame" />
+  </joint>
+  <link name="robot_front_rgbd_camera_color_frame" />
+  <joint name="robot_front_rgbd_camera_color_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="robot_front_rgbd_camera_color_frame" />
+    <child link="robot_front_rgbd_camera_color_optical_frame" />
+  </joint>
+  <link name="robot_front_rgbd_camera_color_optical_frame" />
+  <joint name="robot_front_3d_laser_base_joint" type="fixed">
+    <origin rpy="0 1.57 0" xyz="0.57918 0 0.24072" />
+    <parent link="robot_chassis_link" />
+    <child link="robot_front_3d_laser_base_link" />
+  </joint>
+  <link name="robot_front_3d_laser_base_link">
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/3d_lidar/robotsense/bpearl.dae" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/3d_lidar/robotsense/bpearl.dae" />
+      </geometry>
+      <material name="blackgray_color">
+        <color rgba="0.25 0.25 0.25 1" />
+      </material>
+    </visual>
+    <inertial>
+      <mass value="0.92" />
+      <origin xyz="0 0 0.055" />
+      <inertia ixx="0.0018722766666666665" ixy="0" ixz="0" iyy="0.0018722766666666665" iyz="0" izz="0.0018892200000000003" />
+    </inertial>
+  </link>
+  <joint name="robot_front_3d_laser_joint" type="fixed">
+    <parent link="robot_front_3d_laser_base_link" />
+    <child link="robot_front_3d_laser_link" />
+    <origin rpy="0 0 0" xyz="0 0 0.09427" />
+  </joint>
+  <link name="robot_front_3d_laser_link" />
+</robot>
